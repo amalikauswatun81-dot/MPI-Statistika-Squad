@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STATISTIKA — Media Pembelajaran Interaktif Matematika Wajib SMA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF for Direct PDF Certificate Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Google Fonts: Comic Display, Street-Art Tech, Code & Clean Indonesian UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepBlack: '#151515',
+            panelDark: '#1E1A2B',
+            neonPink: '#FF2E93',
+            limeGreen: '#B6FF35',
+            electricBlue: '#283EFF',
+            neonPurple: '#7C3AED',
+            crimsonRed: '#EF4444',
+            offWhite: '#F5F0E6',
+            amberGold: '#FFD100',
+          },
+          fontFamily: {
+            comic: ['"Bangers"', 'cursive'],
+            display: ['"Chakra Petch"', 'sans-serif'],
+            grotesk: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --deep-black: #151515;
+      --panel-dark: #1E1A2B;
+      --neon-pink: #FF2E93;
+      --lime-green: #B6FF35;
+      --electric-blue: #283EFF;
+      --neon-purple: #7C3AED;
+      --crimson-red: #EF4444;
+      --off-white: #F5F0E6;
+      --amber-gold: #FFD100;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--deep-black);
+      color: var(--off-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(124, 58, 237, 0.30) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(255, 46, 147, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 78% 84%, rgba(40, 62, 255, 0.26) 0%, transparent 44%),
+        radial-gradient(circle at 20% 86%, rgba(182, 255, 53, 0.14) 0%, transparent 36%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1.25px, transparent 1.25px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 16px 16px;
+    }
+
+    /* Halftone & Grunge Street-Art Poster Backgrounds */
+    .halftone-dark {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+    }
+
+    .halftone-light {
+      background-image: radial-gradient(rgba(21, 21, 21, 0.14) 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
+    }
+
+    .street-poster-bg {
+      background:
+        linear-gradient(125deg, rgba(124, 58, 237, 0.44) 0%, rgba(21, 21, 21, 0.92) 48%, rgba(40, 62, 255, 0.40) 100%),
+        radial-gradient(circle at 86% 18%, rgba(255, 46, 147, 0.46), transparent 44%),
+        radial-gradient(circle at 18% 85%, rgba(182, 255, 53, 0.26), transparent 42%);
+    }
+
+    /* Bold Comic Borders & Offset Shadows */
+    .comic-panel-pink {
+      border: 3px solid #151515;
+      box-shadow: 6px 6px 0px var(--neon-pink);
+    }
+    .comic-panel-purple {
+      border: 3px solid #151515;
+      box-shadow: 6px 6px 0px var(--neon-purple);
+    }
+    .comic-panel-lime {
+      border: 3px solid #151515;
+      box-shadow: 6px 6px 0px var(--lime-green);
+    }
+    .comic-panel-crimson {
+      border: 3px solid #151515;
+      box-shadow: 6px 6px 0px var(--crimson-red);
+    }
+
+    .comic-btn {
+      border: 3px solid #151515;
+      box-shadow: 4px 4px 0px #151515;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      cursor: pointer;
+    }
+    .comic-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #151515;
+    }
+    .comic-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #151515;
+    }
+    .comic-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Comic Speech Bubble */
+    .comic-bubble {
+      position: relative;
+      background: #F5F0E6;
+      color: #151515;
+      border: 3px solid #151515;
+      box-shadow: 4px 4px 0px #FF2E93;
+    }
+    .comic-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 24px;
+      border-width: 14px 12px 0 0;
+      border-style: solid;
+      border-color: #151515 transparent transparent transparent;
+    }
+
+    /* Glitch Title & Floating Skull Squad Animations */
+    @keyframes comicGlitch {
+      0%, 90%, 100% {
+        text-shadow: 4px 4px 0px #FF2E93, -3px -3px 0px #B6FF35;
+        transform: translate(0, 0) skewX(0deg);
+      }
+      92% {
+        text-shadow: -4px 2px 0px #EF4444, 4px -2px 0px #283EFF;
+        transform: translate(-2px, 1px) skewX(-2deg);
+      }
+      95% {
+        text-shadow: 4px -2px 0px #283EFF, -4px 2px 0px #FF2E93;
+        transform: translate(2px, -1px) skewX(2deg);
+      }
+      98% {
+        text-shadow: -2px -3px 0px #B6FF35, 3px 2px 0px #EF4444;
+        transform: translate(0, 0) skewX(0deg);
+      }
+    }
+    .title-glitch {
+      animation: comicGlitch 4s infinite;
+    }
+
+    @keyframes skullFloatA {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes skullFloatB {
+      0%, 100% { transform: translateY(-4px) rotate(2deg); }
+      50% { transform: translateY(4px) rotate(-2deg); }
+    }
+    .skull-float-a {
+      animation: skullFloatA 3.4s ease-in-out infinite;
+    }
+    .skull-float-b {
+      animation: skullFloatB 3.9s ease-in-out infinite;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: pageEnter 0.25s ease-out;
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.82); opacity: 0; }
+      70% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .badge-pop {
+      animation: badgePop 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Formula Card */
+    .formula-card {
+      background: #151515;
+      color: #B6FF35;
+      border: 2px dashed #FF2E93;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .nav-link.active-nav {
+      background-color: #B6FF35;
+      color: #151515;
+      border-color: #151515;
+    }
+    .nav-link:not(.active-nav) {
+      background-color: #1E1A2B;
+      color: #F5F0E6;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #151515;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7C3AED;
+      border-radius: 6px;
+      border: 2px solid #151515;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF2E93;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #certificate-preview-card, #certificate-preview-card * { visibility: visible !important; }
+      #certificate-preview-card {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        z-index: 99999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-neonPink selection:text-white">
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR, HUD & GLOBAL PROGRESS TRACKER         -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-deepBlack/95 backdrop-blur-md border-b-4 border-neonPurple shadow-[0_6px_22px_rgba(124,58,237,0.32)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand Title: Strictly STATISTIKA + Stylized Comic Skull Emblem -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-panelDark border-2 border-neonPink flex items-center justify-center shadow-[3px_3px_0px_#B6FF35] group-hover:rotate-3 transition-transform overflow-hidden">
+            <span id="header-skull-icon" class="w-10 h-10 flex items-center justify-center"></span>
+          </div>
+          <div>
+            <div class="font-display font-bold text-xl sm:text-2xl tracking-wider text-offWhite leading-none flex items-center gap-2">
+              STATISTIKA
+              <span class="hidden sm:inline-block text-[10px] font-mono bg-limeGreen text-deepBlack px-2 py-0.5 rounded font-extrabold uppercase">SMA XII</span>
+            </div>
+            <div class="text-[11px] font-mono font-bold text-neonPink tracking-wide">
+              MEDIA PEMBELAJARAN INTERAKTIF
+            </div>
+          </div>
+        </button>
+
+        <!-- HUD Controls: Member Badge, XP Counter, Level, Calculator, Sound Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2 order-2 lg:order-3">
+          <div id="hud-member-pill" class="hidden md:flex items-center gap-2 bg-panelDark border-2 border-neonPurple px-3 py-1 rounded-xl text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-limeGreen animate-pulse"></span>
+            <span id="hud-member-name" class="text-offWhite truncate max-w-[120px]">ANGGOTA</span>
+            <span class="text-neonPink font-mono">|</span>
+            <span id="hud-level-pill" class="text-limeGreen font-mono">Rookie Member</span>
+          </div>
+
+          <div class="bg-panelDark border-2 border-neonPink px-2.5 py-1 rounded-xl font-mono text-xs font-extrabold text-offWhite flex items-center gap-1">
+            <i class="fa-solid fa-bolt text-amberGold"></i>
+            <span id="hud-xp-value">0</span> XP
+          </div>
+
+          <button onclick="toggleCalculatorModal(true)" title="Kalkulator Statistika Interaktif" class="comic-btn bg-limeGreen text-deepBlack px-2.5 sm:px-3 py-1.5 rounded-xl font-extrabold text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-calculator"></i>
+            <span class="hidden sm:inline">Kalkulator</span>
+          </button>
+
+          <button id="btn-sound-toggle" onclick="toggleSound()" title="Suara Efek Interaktif" class="comic-btn bg-panelDark text-offWhite border-offWhite/40 px-2.5 py-1.5 rounded-xl text-xs font-bold">
+            <i id="sound-icon" class="fa-solid fa-volume-high text-limeGreen"></i>
+          </button>
+
+          <button onclick="toggleMobileNav()" class="lg:hidden comic-btn bg-neonPink text-white px-3 py-1.5 rounded-xl text-xs font-bold">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="hidden lg:flex items-center gap-1 order-3 lg:order-2">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link active-nav px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wide border-2 transition-all">Beranda</button>
+          <button data-nav="briefing" onclick="navigateTo('briefing')" class="nav-link px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wide border-2 transition-all">Pengantar Misi</button>
+          <button data-nav="map" onclick="navigateTo('map')" class="nav-link px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wide border-2 transition-all">Peta Misi</button>
+          <button data-nav="training" onclick="navigateTo('training')" class="nav-link px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wide border-2 transition-all">Ruang Misi</button>
+          <button data-nav="challenge" onclick="navigateTo('challenge')" class="nav-link px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wide border-2 transition-all">Final Challenge</button>
+          <button data-nav="reflection" onclick="navigateTo('reflection')" class="nav-link px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wide border-2 transition-all">Refleksi</button>
+          <button data-nav="achievement" onclick="navigateTo('achievement')" class="nav-link px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wide border-2 transition-all">Achievement</button>
+        </nav>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden mt-3 pt-3 border-t-2 border-neonPurple/50 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button data-nav="home" onclick="navigateTo('home'); toggleMobileNav()" class="nav-link active-nav px-3 py-2 rounded-xl text-xs font-extrabold uppercase text-left border border-offWhite/20">Beranda</button>
+        <button data-nav="briefing" onclick="navigateTo('briefing'); toggleMobileNav()" class="nav-link px-3 py-2 rounded-xl text-xs font-extrabold uppercase text-left border border-offWhite/20">Pengantar Misi</button>
+        <button data-nav="map" onclick="navigateTo('map'); toggleMobileNav()" class="nav-link px-3 py-2 rounded-xl text-xs font-extrabold uppercase text-left border border-offWhite/20">Peta Misi</button>
+        <button data-nav="training" onclick="navigateTo('training'); toggleMobileNav()" class="nav-link px-3 py-2 rounded-xl text-xs font-extrabold uppercase text-left border border-offWhite/20">Ruang Misi</button>
+        <button data-nav="challenge" onclick="navigateTo('challenge'); toggleMobileNav()" class="nav-link px-3 py-2 rounded-xl text-xs font-extrabold uppercase text-left border border-offWhite/20">Final Challenge</button>
+        <button data-nav="reflection" onclick="navigateTo('reflection'); toggleMobileNav()" class="nav-link px-3 py-2 rounded-xl text-xs font-extrabold uppercase text-left border border-offWhite/20">Refleksi</button>
+        <button data-nav="achievement" onclick="navigateTo('achievement'); toggleMobileNav()" class="nav-link px-3 py-2 rounded-xl text-xs font-extrabold uppercase text-left border border-offWhite/20">Achievement</button>
+      </div>
+
+      <!-- Progress Tracker Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <span class="text-[11px] font-mono font-extrabold text-limeGreen whitespace-nowrap">
+          PROGRES: <span id="global-progress-pct">0%</span>
+        </span>
+        <div class="flex-1 h-2.5 bg-panelDark rounded-full border border-neonPurple overflow-hidden p-0.5">
+          <div id="global-progress-fill" class="h-full bg-gradient-to-r from-neonPurple via-neonPink to-limeGreen rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <span id="global-level-badge" class="text-[11px] font-mono font-extrabold text-amberGold whitespace-nowrap">
+          LEVEL: ROOKIE MEMBER
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT VIEWPORT                                     -->
+  <!-- ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: OPENING POSTER & STUDENT REGISTRATION -->
+    <section id="view-home" class="app-view space-y-8 page-enter">
+      <div class="street-poster-bg relative rounded-3xl border-4 border-neonPink shadow-[10px_10px_0px_#7C3AED] overflow-hidden p-6 sm:p-10 lg:p-12">
+        <div class="absolute inset-0 halftone-dark pointer-events-none"></div>
+
+        <div class="hidden md:flex items-center gap-2 absolute top-5 right-6 bg-crimsonRed text-white font-display font-bold text-sm px-4 py-1.5 rounded-xl border-3 border-deepBlack shadow-[4px_4px_0px_#151515] rotate-3">
+          <i class="fa-solid fa-bolt"></i> OPERASI DATA • SMA KELAS XII
+        </div>
+        <div class="hidden sm:block absolute bottom-4 left-6 bg-limeGreen text-deepBlack font-mono text-xs font-extrabold px-3 py-1 rounded-lg border-2 border-deepBlack -rotate-2">
+          #MATEMATIKAWajib #STATISTIKA
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+            <div class="inline-block comic-bubble px-4 py-2 rounded-2xl font-display font-bold text-base sm:text-lg text-neonPink -rotate-1">
+              "Selamat Datang di Arena Analisis Data!"
+            </div>
+
+            <div class="space-y-2">
+              <div class="inline-block bg-electricBlue text-white font-mono font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-lg border-2 border-deepBlack tracking-widest uppercase">
+                MATEMATIKA WAJIB • MATERI STATISTIKA
+              </div>
+              <h1 class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-offWhite leading-none title-glitch">
+                STATISTIKA
+              </h1>
+            </div>
+
+            <p class="text-sm sm:text-base text-offWhite/90 leading-relaxed bg-deepBlack/80 p-4 sm:p-5 rounded-2xl border-2 border-neonPink">
+              Bergabunglah dalam tim misi khusus untuk menaklukkan <strong>7 Mission</strong> statistika: mulai dari <strong>Data Tunggal</strong> (mean, modus, median, quartil, simpangan rata-rata & simpangan baku), <strong>Data Berfrekuensi</strong> (mean, modus, median & quartil), hingga <strong>Data Berkelompok</strong> (mean, modus, median, quartil & desil). Kumpulkan <strong>XP</strong>, buka <strong>8 Badge</strong>, dan raih <strong>Sertifikat PDF</strong>!
+            </p>
+
+            <div class="pt-1 flex flex-wrap justify-center lg:justify-start gap-3.5">
+              <button onclick="scrollToRegistration()" class="comic-btn bg-neonPink hover:bg-pink-500 text-white font-display font-bold text-xl sm:text-2xl tracking-wider px-7 py-4 rounded-2xl flex items-center gap-2.5">
+                <i class="fa-solid fa-play"></i>
+                START THE MISSION
+              </button>
+              <button onclick="navigateTo('briefing')" class="comic-btn bg-limeGreen hover:bg-lime-300 text-deepBlack font-display font-bold text-lg sm:text-xl tracking-wider px-6 py-4 rounded-2xl flex items-center gap-2">
+                <i class="fa-solid fa-compass"></i>
+                PENGANTAR MISI
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-panelDark/90 rounded-3xl border-4 border-limeGreen p-4 sm:p-6 shadow-[8px_8px_0px_#FF2E93]">
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-neonPink text-white font-mono text-[11px] font-extrabold px-3 py-0.5 rounded-lg border border-deepBlack uppercase">
+                  SKUAD ANALIS STATISTIKA
+                </span>
+                <span class="font-mono text-[11px] font-bold text-limeGreen">
+                  7 MISI • 8 BADGE
+                </span>
+              </div>
+
+              <div id="poster-skull-squad" class="grid grid-cols-3 gap-3 sm:gap-4"></div>
+
+              <div class="mt-4 pt-3 border-t border-offWhite/15 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span class="text-offWhite/80">Gaya Komik Jalanan • Warna Kontras</span>
+                <button onclick="navigateTo('map')" class="text-limeGreen font-extrabold hover:underline">
+                  Buka Peta Misi →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGISTRATION FORM & LEVEL SYSTEM -->
+      <div id="registration-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 bg-offWhite text-deepBlack rounded-3xl comic-panel-purple p-6 sm:p-8 halftone-light">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-neonPink text-white font-mono text-xs font-extrabold px-3 py-1 rounded-lg border-2 border-deepBlack uppercase">
+              PENDAFTARAN ANGGOTA // IDENTITAS SISWA
+            </span>
+            <span id="reg-status-label" class="font-mono text-xs font-extrabold text-crimsonRed">BELUM TERDAFTAR</span>
+          </div>
+
+          <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-deepBlack mb-2">
+            DATA IDENTITAS PESERTA MISI
+          </h2>
+          <p class="text-sm sm:text-base text-deepBlack/80 mb-5">
+            Isi nama lengkap dan kelasmu terlebih dahulu. Data ini akan tersimpan otomatis di browser dan tercantum pada <strong>Hall of Fame</strong> serta <strong>Sertifikat Digital PDF</strong>.
+          </p>
+
+          <form id="student-reg-form" onsubmit="handleStudentRegistration(event)" class="space-y-4">
+            <div>
+              <label for="input-nama" class="block font-extrabold text-sm uppercase mb-1">
+                Nama Lengkap <span class="text-crimsonRed">*</span>
+              </label>
+              <input type="text" id="input-nama" required placeholder="Contoh: Rafi Pratama Wijaya"
+                class="w-full px-4 py-3 rounded-xl bg-white border-3 border-deepBlack font-bold text-deepBlack focus:outline-none focus:ring-4 focus:ring-neonPink/40" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="input-kelas" class="block font-extrabold text-sm uppercase mb-1">
+                  Kelas <span class="text-crimsonRed">*</span>
+                </label>
+                <input type="text" id="input-kelas" required placeholder="Contoh: XII MIPA 2"
+                  class="w-full px-4 py-3 rounded-xl bg-white border-3 border-deepBlack font-bold text-deepBlack focus:outline-none focus:ring-4 focus:ring-electricBlue/40" />
+              </div>
+              <div>
+                <label for="input-absen" class="block font-extrabold text-sm uppercase mb-1">
+                  Nomor Absen <span class="text-deepBlack/55 font-normal">(Opsional)</span>
+                </label>
+                <input type="text" id="input-absen" placeholder="Contoh: 21"
+                  class="w-full px-4 py-3 rounded-xl bg-white border-3 border-deepBlack font-bold text-deepBlack focus:outline-none focus:ring-4 focus:ring-neonPurple/40" />
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button type="submit" class="comic-btn bg-electricBlue hover:bg-blue-600 text-white font-display font-bold text-lg sm:text-xl tracking-wider px-7 py-3.5 rounded-2xl flex items-center gap-2">
+                <i class="fa-solid fa-user-plus"></i>
+                JOIN THE SQUAD
+              </button>
+              <button type="button" onclick="resetAllProgress()" class="comic-btn bg-white hover:bg-red-50 text-crimsonRed font-extrabold text-xs px-4 py-3.5 rounded-2xl">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Reset Progres
+              </button>
+            </div>
+          </form>
+
+          <div id="reg-success-banner" class="hidden mt-6 p-5 rounded-2xl bg-deepBlack text-offWhite border-3 border-limeGreen shadow-[5px_5px_0px_#FF2E93] badge-pop">
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-neonPink border-2 border-limeGreen flex items-center justify-center shrink-0 overflow-hidden">
+                <span id="reg-success-skull" class="w-10 h-10 flex items-center justify-center"></span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-xs font-mono font-extrabold text-limeGreen uppercase">REGISTRASI BERHASIL (+50 XP)</div>
+                <h3 class="font-display font-bold text-xl text-offWhite">
+                  Identitasmu telah aktif! Siap menjalankan 7 Mission Statistika?
+                </h3>
+                <p id="reg-success-detail" class="text-xs sm:text-sm text-offWhite/85"></p>
+                <button onclick="navigateTo('briefing')" class="comic-btn bg-limeGreen text-deepBlack font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl inline-flex items-center gap-2 mt-1">
+                  BUKA PENGANTAR MISI <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-panelDark text-offWhite rounded-3xl border-3 border-neonPink shadow-[6px_6px_0px_#B6FF35] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block bg-limeGreen text-deepBlack font-mono text-xs font-extrabold px-3 py-1 rounded-lg border-2 border-deepBlack uppercase">
+              PROGRES LEVEL & XP
+            </span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase">
+              TINGKATAN LEVEL ANGGOTA
+            </h3>
+            <p class="text-xs sm:text-sm text-offWhite/80">
+              Selesaikan setiap Mission, jawab soal mini quiz dengan tepat, dan taklukkan Final Challenge untuk mengumpulkan XP serta menaikkan levelmu:
+            </p>
+            <div class="space-y-2 text-xs sm:text-sm font-bold">
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-deepBlack border border-offWhite/20">
+                <span>1. Rookie Member</span>
+                <span class="font-mono text-limeGreen">0 – 199 XP</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-deepBlack border border-neonPurple/60">
+                <span>2. Junior Agent</span>
+                <span class="font-mono text-purple-400">200 – 449 XP</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-deepBlack border border-neonPink/60">
+                <span>3. Elite Agent</span>
+                <span class="font-mono text-neonPink">450 – 749 XP</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-deepBlack border border-electricBlue">
+                <span>4. Master Agent</span>
+                <span class="font-mono text-blue-400">750 – 1.049 XP</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-deepBlack border border-amberGold">
+                <span class="text-amberGold">5. Legendary Member</span>
+                <span class="font-mono text-amberGold">≥ 1.050 XP</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="toggleCalculatorModal(true)" class="comic-btn bg-neonPink text-white font-display font-bold text-base py-3 px-4 rounded-2xl w-full flex items-center justify-center gap-2">
+            <i class="fa-solid fa-calculator"></i> BUKA KALKULATOR STATISTIKA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PENGANTAR MISI & 10 TUJUAN PEMBELAJARAN -->
+    <section id="view-briefing" class="app-view hidden space-y-6 page-enter">
+      <div class="bg-offWhite text-deepBlack rounded-3xl comic-panel-lime p-6 sm:p-10 halftone-light space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="bg-deepBlack text-limeGreen font-mono text-xs font-extrabold px-3.5 py-1.5 rounded-xl border-2 border-neonPink uppercase">
+            PENGANTAR MISI // STATISTIKA
+          </span>
+          <span class="font-mono text-xs font-extrabold text-neonPurple">MATEMATIKA WAJIB • SMA KELAS XII</span>
+        </div>
+
+        <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase text-deepBlack">
+          MISI ANALISIS DATA: <span class="text-neonPink">STATISTIKA</span>
+        </h2>
+
+        <div class="bg-panelDark text-offWhite p-6 rounded-2xl border-3 border-neonPurple shadow-[6px_6px_0px_#FF2E93] space-y-3 text-sm sm:text-base leading-relaxed">
+          <p>
+            Selamat datang di ruang pengantar misi <strong>STATISTIKA</strong>. Dalam kehidupan sehari-hari, data selalu hadir di balik berbagai peristiwa: mulai dari catatan hasil ujian sekolah, survei pilihan masyarakat, pola cuaca, hingga hubungan antarvariabel di dunia nyata.
+          </p>
+          <p>
+            Di sini, kamu akan menjalankan <strong>7 Mission berurutan</strong> yang memadukan materi lengkap, contoh soal bertahap, simulasi interaktif, serta mini quiz. Selesaikan seluruh misi dan tantangan akhir untuk mengumpulkan <strong>XP</strong>, membuka semua <strong>Badge</strong>, dan mengunduh <strong>Sertifikat Digital PDF</strong>!
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-neonPink text-white flex items-center justify-center text-lg border-2 border-deepBlack">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase">TUJUAN PEMBELAJARAN</h3>
+              <p class="text-xs sm:text-sm text-deepBlack/75 font-semibold">Setelah mengikuti pembelajaran menggunakan MPI STATISTIKA, peserta didik diharapkan mampu:</p>
+            </div>
+          </div>
+
+          <div id="learning-objectives-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2"></div>
+        </div>
+
+        <div class="pt-4 border-t-3 border-deepBlack/15 flex flex-wrap items-center justify-between gap-4">
+          <button onclick="navigateTo('home')" class="comic-btn bg-white text-deepBlack font-extrabold text-sm px-5 py-3 rounded-2xl">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke Beranda
+          </button>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="navigateTo('map')" class="comic-btn bg-electricBlue text-white font-display font-bold text-lg px-6 py-3.5 rounded-2xl">
+              <i class="fa-solid fa-map-location-dot mr-1.5"></i> PETA MISI
+            </button>
+            <button onclick="launchMission(1)" class="comic-btn bg-neonPink text-white font-display font-bold text-lg sm:text-xl px-7 py-3.5 rounded-2xl flex items-center gap-2">
+              MULAI MISSION 01 <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PETA MISI -->
+    <section id="view-map" class="app-view hidden space-y-6 page-enter">
+      <div class="bg-offWhite text-deepBlack rounded-3xl comic-panel-pink p-6 sm:p-8 halftone-light space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="bg-neonPurple text-white font-mono text-xs font-extrabold px-3 py-1 rounded-lg border-2 border-deepBlack uppercase">
+              PETA JALUR OPERASI // 7 MISSION
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase mt-2">
+              PETA MISI <span class="text-neonPink">STATISTIKA</span>
+            </h2>
+          </div>
+          <div class="bg-deepBlack text-limeGreen font-mono text-xs font-extrabold px-4 py-2.5 rounded-2xl border-2 border-neonPink">
+            MISI SELESAI: <span id="map-completed-count">0</span> / 7
+          </div>
+        </div>
+
+        <div id="mission-map-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div class="bg-panelDark text-offWhite rounded-2xl border-3 border-amberGold p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono font-extrabold text-amberGold uppercase">TAHAP PUNCAK</span>
+            <h3 class="font-display font-bold text-2xl uppercase">FINAL CHALLENGE: UJIAN OPERASI STATISTIKA</h3>
+            <p class="text-xs sm:text-sm text-offWhite/80">Uji penguasaanmu secara menyeluruh dengan 8 soal pilihan ganda dan isian singkat untuk bonus +250 XP!</p>
+          </div>
+          <button onclick="navigateTo('challenge')" class="comic-btn bg-amberGold text-deepBlack font-display font-bold text-lg px-6 py-3 rounded-2xl">
+            MASUK FINAL CHALLENGE <i class="fa-solid fa-trophy ml-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: RUANG MISI -->
+    <section id="view-training" class="app-view hidden space-y-6 page-enter">
+      <div class="flex items-center gap-2 overflow-x-auto pb-2" id="mission-selector-pills"></div>
+
+      <div class="bg-offWhite text-deepBlack rounded-3xl comic-panel-purple p-6 sm:p-8 halftone-light space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-deepBlack/15 pb-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="active-mission-badge" class="bg-neonPink text-white font-mono text-xs font-extrabold px-3 py-1 rounded-lg border-2 border-deepBlack">MISSION 01</span>
+              <span id="active-mission-status-pill" class="bg-deepBlack text-limeGreen font-mono text-xs font-extrabold px-3 py-1 rounded-lg">BELUM SELESAI</span>
+            </div>
+            <h2 id="active-mission-title" class="font-display font-bold text-3xl sm:text-4xl uppercase text-deepBlack"></h2>
+            <p id="active-mission-subtitle" class="text-sm text-deepBlack/75 font-semibold"></p>
+          </div>
+          <div class="w-16 h-16 rounded-2xl bg-panelDark border-3 border-neonPink flex items-center justify-center shrink-0">
+            <span id="active-mission-skull" class="w-12 h-12 flex items-center justify-center"></span>
+          </div>
+        </div>
+
+        <div id="active-mission-content" class="space-y-6"></div>
+
+        <!-- Interactive Mini Quiz per Mission -->
+        <div class="bg-panelDark text-offWhite rounded-2xl border-3 border-limeGreen p-5 sm:p-6 shadow-[6px_6px_0px_#7C3AED] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bg-limeGreen text-deepBlack font-mono text-xs font-extrabold px-3 py-1 rounded-lg border border-deepBlack uppercase">
+              MINI QUIZ MISI (+100 XP)
+            </span>
+            <span id="mission-quiz-xp-note" class="font-mono text-xs text-amberGold font-bold">Jawab benar untuk menyelesaikan misi</span>
+          </div>
+          <p id="mission-quiz-question" class="font-bold text-base sm:text-lg text-offWhite"></p>
+          <div id="mission-quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="mission-quiz-feedback" class="hidden p-4 rounded-xl text-sm font-semibold"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button id="btn-prev-mission" onclick="stepMission(-1)" class="comic-btn bg-white text-deepBlack font-extrabold text-sm px-5 py-3 rounded-2xl">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Misi Sebelumnya
+          </button>
+          <button id="btn-next-mission" onclick="stepMission(1)" class="comic-btn bg-electricBlue text-white font-extrabold text-sm px-5 py-3 rounded-2xl">
+            Misi Berikutnya <i class="fa-solid fa-arrow-right ml-1.5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: FINAL CHALLENGE -->
+    <section id="view-challenge" class="app-view hidden space-y-6 page-enter">
+      <div class="bg-offWhite text-deepBlack rounded-3xl comic-panel-crimson p-6 sm:p-8 halftone-light space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-crimsonRed text-white font-mono text-xs font-extrabold px-3 py-1 rounded-lg border-2 border-deepBlack uppercase">
+              EVALUASI PUNCAK // 8 SOAL
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase mt-2">
+              FINAL CHALLENGE STATISTIKA
+            </h2>
+          </div>
+          <div id="challenge-score-badge" class="bg-deepBlack text-amberGold font-mono text-sm font-extrabold px-4 py-2.5 rounded-2xl border-2 border-neonPink">
+            SKOR: <span id="challenge-score-val">0</span> / 8
+          </div>
+        </div>
+
+        <div id="challenge-questions-container" class="space-y-5"></div>
+
+        <div class="pt-4 flex flex-wrap items-center justify-between gap-4">
+          <button onclick="navigateTo('map')" class="comic-btn bg-white text-deepBlack font-extrabold text-sm px-5 py-3 rounded-2xl">
+            <i class="fa-solid fa-map mr-1.5"></i> Kembali ke Peta Misi
+          </button>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="resetChallenge()" class="comic-btn bg-panelDark text-offWhite font-extrabold text-sm px-5 py-3 rounded-2xl">
+              <i class="fa-solid fa-rotate mr-1.5"></i> Ulangi Tantangan
+            </button>
+            <button onclick="submitFinalChallenge()" class="comic-btn bg-neonPink text-white font-display font-bold text-xl px-7 py-3.5 rounded-2xl">
+              <i class="fa-solid fa-check-double mr-1.5"></i> KIRIM JAWABAN FINAL
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: REFLEKSI & HALL OF FAME -->
+    <section id="view-reflection" class="app-view hidden space-y-6 page-enter">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-offWhite text-deepBlack rounded-3xl comic-panel-lime p-6 sm:p-8 halftone-light space-y-4">
+          <span class="bg-deepBlack text-limeGreen font-mono text-xs font-extrabold px-3 py-1 rounded-lg uppercase">
+            JURNAL REFLEKSI (+75 XP)
+          </span>
+          <h2 class="font-display font-bold text-3xl uppercase">REFLEKSI BELAJARMU</h2>
+          <p class="text-sm text-deepBlack/80">
+            Tuliskan pengalaman, konsep statistika paling menarik, serta tantangan yang kamu hadapi selama menjalankan misi.
+          </p>
+
+          <form onsubmit="saveReflection(event)" class="space-y-4">
+            <div>
+              <label class="block font-extrabold text-xs uppercase mb-1">Topik Paling Dipahami</label>
+              <input type="text" id="refl-topic" required placeholder="Contoh: Box Plot, Pencilan, dan Regresi Linear"
+                class="w-full px-4 py-2.5 rounded-xl bg-white border-3 border-deepBlack font-semibold text-sm" />
+            </div>
+            <div>
+              <label class="block font-extrabold text-xs uppercase mb-1">Catatan Refleksi & Penerapan Nyata</label>
+              <textarea id="refl-notes" rows="4" required placeholder="Ceritakan bagaimana analisis data membantu mengambil keputusan..."
+                class="w-full px-4 py-2.5 rounded-xl bg-white border-3 border-deepBlack font-semibold text-sm"></textarea>
+            </div>
+            <button type="submit" class="comic-btn bg-limeGreen text-deepBlack font-display font-bold text-lg px-6 py-3 rounded-2xl">
+              <i class="fa-solid fa-floppy-disk mr-1.5"></i> SIMPAN REFLEKSI
+            </button>
+          </form>
+
+          <div id="reflection-saved-box" class="hidden p-4 rounded-2xl bg-deepBlack text-offWhite border-2 border-limeGreen text-xs sm:text-sm space-y-1"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-panelDark text-offWhite rounded-3xl border-3 border-neonPurple shadow-[6px_6px_0px_#FF2E93] p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="bg-neonPink text-white font-mono text-xs font-extrabold px-3 py-1 rounded-lg uppercase">
+              PAPAN PERINGKAT SKUAD
+            </span>
+            <i class="fa-solid fa-crown text-amberGold text-xl"></i>
+          </div>
+          <h2 class="font-display font-bold text-3xl uppercase">HALL OF FAME</h2>
+          <p class="text-xs sm:text-sm text-offWhite/75">
+            Peringkat anggota skuad berdasarkan akumulasi XP yang diraih di perangkat ini.
+          </p>
+          <div id="hall-of-fame-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: ACHIEVEMENT & SERTIFIKAT PDF -->
+    <section id="view-achievement" class="app-view hidden space-y-6 page-enter">
+      <div class="bg-offWhite text-deepBlack rounded-3xl comic-panel-pink p-6 sm:p-8 halftone-light space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="bg-neonPurple text-white font-mono text-xs font-extrabold px-3 py-1 rounded-lg border-2 border-deepBlack uppercase">
+              KOLEKSI BADGE & SERTIFIKAT
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase mt-2">
+              ACHIEVEMENT & SERTIFIKAT PDF
+            </h2>
+          </div>
+          <div class="bg-deepBlack text-limeGreen font-mono text-xs font-extrabold px-4 py-2.5 rounded-2xl border-2 border-neonPink">
+            BADGE TERBUKA: <span id="badges-unlocked-count">0</span> / 8
+          </div>
+        </div>
+
+        <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Certificate Preview & Download -->
+        <div class="pt-4 border-t-3 border-deepBlack/15 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase">PRATINJAU SERTIFIKAT KELULUSAN</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="downloadCertificatePDF()" class="comic-btn bg-neonPink text-white font-display font-bold text-base sm:text-lg px-5 py-2.5 rounded-2xl">
+                <i class="fa-solid fa-file-pdf mr-1.5"></i> UNDUH SERTIFIKAT PDF
+              </button>
+              <button onclick="window.print()" class="comic-btn bg-limeGreen text-deepBlack font-display font-bold text-base sm:text-lg px-5 py-2.5 rounded-2xl">
+                <i class="fa-solid fa-print mr-1.5"></i> CETAK HALAMAN
+              </button>
+            </div>
+          </div>
+
+          <div id="certificate-preview-card" class="bg-panelDark text-offWhite rounded-3xl border-4 border-amberGold p-6 sm:p-10 shadow-[8px_8px_0px_#7C3AED] relative overflow-hidden">
+            <div class="border-2 border-dashed border-limeGreen/60 rounded-2xl p-6 sm:p-8 text-center space-y-4 relative z-10">
+              <div class="inline-block bg-neonPink text-white font-mono text-xs font-extrabold px-4 py-1 rounded-full uppercase tracking-widest">
+                SERTIFIKAT PENGHARGAAN • MATEMATIKA WAJIB SMA
+              </div>
+              <h4 class="font-display font-bold text-3xl sm:text-5xl uppercase text-amberGold tracking-wide">
+                SERTIFIKAT MISI STATISTIKA
+              </h4>
+              <p class="text-xs sm:text-sm text-offWhite/80">Diberikan dengan bangga kepada:</p>
+              <div id="cert-student-name" class="font-display font-bold text-3xl sm:text-4xl text-limeGreen uppercase underline decoration-neonPink underline-offset-8">
+                NAMA PESERTA MISI
+              </div>
+              <p id="cert-student-class" class="font-mono text-xs sm:text-sm text-offWhite/90 font-bold">
+                KELAS: XII • ABSEN: -
+              </p>
+              <p class="max-w-2xl mx-auto text-xs sm:text-sm text-offWhite/85 leading-relaxed">
+                Telah berpartisipasi aktif dalam <strong>Media Pembelajaran Interaktif STATISTIKA</strong> dengan perolehan <strong id="cert-xp-val" class="text-amberGold">0 XP</strong>, peringkat <strong id="cert-level-val" class="text-limeGreen">Rookie Member</strong>, serta <strong id="cert-missions-val" class="text-neonPink">0/7 Mission</strong> terselesaikan.
+              </p>
+              <div class="pt-4 flex flex-wrap items-center justify-around gap-4 text-xs font-mono text-offWhite/75 border-t border-offWhite/15">
+                <div>Tanggal: <strong id="cert-date-val" class="text-offWhite">-</strong></div>
+                <div>Kode Verifikasi: <strong class="text-limeGreen">STAT-XII-MPI</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CALCULATOR MODAL -->
+  <div id="calculator-modal" class="fixed inset-0 z-50 hidden bg-deepBlack/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-panelDark text-offWhite w-full max-w-2xl rounded-3xl border-4 border-limeGreen shadow-[8px_8px_0px_#FF2E93] p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-offWhite/15 pb-3">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-calculator text-limeGreen text-xl"></i>
+          <h3 class="font-display font-bold text-2xl uppercase">KALKULATOR STATISTIKA CEPAT</h3>
+        </div>
+        <button onclick="toggleCalculatorModal(false)" class="comic-btn bg-crimsonRed text-white w-9 h-9 rounded-xl font-bold flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-offWhite/80">
+        Masukkan data numerik dipisahkan koma atau spasi untuk menghitung Mean, Median, Modus, Q1, Q3, IQR, Ragam, dan Simpangan Baku.
+      </p>
+
+      <input type="text" id="calc-data-input" value="65, 70, 75, 80, 80, 85, 90, 95"
+        class="w-full px-4 py-3 rounded-xl bg-deepBlack border-2 border-neonPink font-mono text-sm text-limeGreen font-bold focus:outline-none" />
+
+      <button onclick="computeQuickStats()" class="comic-btn bg-limeGreen text-deepBlack font-display font-bold text-base px-5 py-2.5 rounded-xl">
+        HITUNG STATISTIK
+      </button>
+
+      <div id="calc-result-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-panelDark border-t-3 border-neonPurple py-5 px-4 text-center text-xs font-mono text-offWhite/70">
+    STATISTIKA — Media Pembelajaran Interaktif Matematika Wajib SMA • Siap untuk GitHub Pages
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'mpi_statistika_squad_state_v1';
+
+    const defaultState = {
+      student: { name: '', kelas: '', absen: '', registered: false },
+      xp: 0,
+      completedMissions: [],
+      quizAnswered: {},
+      challengeAnswers: {},
+      challengeSubmitted: false,
+      challengeScore: 0,
+      reflection: { topic: '', notes: '', saved: false },
+      unlockedBadges: [],
+      soundEnabled: true,
+      currentView: 'home',
+      activeMissionId: 1
+    };
+
+    let appState = loadState();
+
+    const learningObjectives = [
+      "Menentukan mean, modus, dan median pada data tunggal secara tepat.",
+      "Menghitung kuartil (Q1, Q2, Q3) pada data tunggal yang telah diurutkan.",
+      "Menghitung simpangan rata-rata (SR) dan simpangan baku (S) pada data tunggal.",
+      "Menentukan mean dan modus pada data berfrekuensi (tabel nilai dan frekuensi).",
+      "Menentukan median dan kuartil (Q1, Q2, Q3) pada data berfrekuensi menggunakan frekuensi kumulatif.",
+      "Menyusun dan menghitung mean pada data berkelompok (interval kelas).",
+      "Menentukan modus dan median pada data berkelompok secara bertahap.",
+      "Menghitung kuartil (Q1, Q2, Q3) pada data berkelompok.",
+      "Menghitung desil (D1 sampai D9) pada data berkelompok.",
+      "Membandingkan penerapan ukuran pemusatan, letak, dan penyebaran pada berbagai jenis data."
+    ];
+
+    const missionsData = [
+      {
+        id: 1,
+        code: "MISSION 01",
+        title: "Data Tunggal: Mean, Modus & Median",
+        subtitle: "Pemusatan data tunggal — rata-rata hitung, nilai paling sering muncul & nilai tengah",
+        summary: "Pada data tunggal, urutkan data terlebih dahulu dari terkecil ke terbesar untuk mencari median. Mean dihitung dari jumlah seluruh data dibagi banyaknya data, sedangkan modus adalah nilai dengan frekuensi kemunculan terbanyak.",
+        formulas: [
+          "Mean (x̄) = (Σ x_i) / n",
+          "Modus (Mo) = nilai data dengan frekuensi tertinggi (bisa tunggal, bimodal, atau tidak ada jika semua muncul sekali)",
+          "Median (Me) = nilai tengah setelah data diurutkan (jika n ganjil: data ke-(n+1)/2; jika n genap: rata-rata dua data tengah)"
+        ],
+        example: "Data: 6, 8, 5, 8, 8 → urutkan menjadi 5, 6, 8, 8, 8. Mean = (5+6+8+8+8)/5 = 35/5 = 7; Modus = 8 (muncul 3 kali); Median = 8 (data ke-3).",
+        quiz: {
+          q: "Diketahui data tunggal: 4, 9, 6, 6, 10. Berapakah nilai Mean, Modus, dan Median secara berturut-turut?",
+          options: [
+            "Mean = 7, Modus = 6, Median = 6",
+            "Mean = 6, Modus = 7, Median = 6",
+            "Mean = 7, Modus = 8, Median = 7",
+            "Mean = 8, Modus = 6, Median = 7"
+          ],
+          correct: 0,
+          explain: "Data terurut: 4, 6, 6, 9, 10. Jumlah = 35 → Mean = 35/5 = 7; Modus = 6 (muncul 2 kali); Median = 6 (nilai ke-3)."
+        }
+      },
+      {
+        id: 2,
+        code: "MISSION 02",
+        title: "Data Tunggal: Quartil (Q1, Q2, Q3)",
+        subtitle: "Ukuran letak kuartil pada data tunggal terurut",
+        summary: "Kuartil membagi data tunggal yang sudah terurut menjadi empat bagian sama banyak: Q1 (kuartil bawah), Q2 (kuartil tengah / median), dan Q3 (kuartil atas).",
+        formulas: [
+          "Letak Q_i = i · (n + 1) / 4  (untuk i = 1, 2, 3)",
+          "Alternatif: bagi data terurut menjadi paruh bawah dan paruh atas di luar Q2, lalu cari median tiap paruh sebagai Q1 dan Q3"
+        ],
+        example: "Data terurut (n = 7): 2, 4, 6, 8, 10, 12, 14. Q2 = 8 (tengah); paruh bawah [2, 4, 6] → Q1 = 4; paruh atas [10, 12, 14] → Q3 = 12.",
+        quiz: {
+          q: "Diketahui data terurut: 3, 5, 7, 9, 11, 13, 15. Berapakah nilai Q1 dan Q3?",
+          options: [
+            "Q1 = 5 dan Q3 = 13",
+            "Q1 = 7 dan Q3 = 11",
+            "Q1 = 3 dan Q3 = 15",
+            "Q1 = 6 dan Q3 = 12"
+          ],
+          correct: 0,
+          explain: "Dengan n = 7: letak Q1 = 1(8)/4 = 2 → nilai ke-2 = 5; letak Q3 = 3(8)/4 = 6 → nilai ke-6 = 13."
+        }
+      },
+      {
+        id: 3,
+        code: "MISSION 03",
+        title: "Data Tunggal: Simpangan Rata-rata & Simpangan Baku",
+        subtitle: "Ukuran penyebaran data tunggal — SR dan S",
+        summary: "Simpangan rata-rata (SR) mengukur rata-rata jarak mutlak setiap datum ke mean. Simpangan baku (S) mengukur akar dari rata-rata kuadrat selisih tiap datum terhadap mean.",
+        formulas: [
+          "Simpangan Rata-rata (SR) = [ Σ |x_i − x̄| ] / n",
+          "Ragam / Varians (S²) = [ Σ (x_i − x̄)² ] / n",
+          "Simpangan Baku (S) = √( [ Σ (x_i − x̄)² ] / n )"
+        ],
+        example: "Data: 2, 4, 6 → x̄ = 4. |x_i − x̄| = |2−4|, |4−4|, |6−4| = 2, 0, 2 → SR = (2+0+2)/3 = 4/3; (x_i − x̄)² = 4, 0, 4 → S = √(8/3) = (2/3)√6.",
+        quiz: {
+          q: "Diketahui data tunggal: 3, 6, 9 (Mean = 6). Berapakah nilai Simpangan Rata-rata (SR) dan Simpangan Bakunya (S)?",
+          options: [
+            "SR = 2 dan S = √6",
+            "SR = 3 dan S = 6",
+            "SR = 6 dan S = 2",
+            "SR = 0 dan S = √3"
+          ],
+          correct: 0,
+          explain: "Selisih mutlak dari 6 adalah |3−6|=3, |6−6|=0, |9−6|=3 → SR = (3+0+3)/3 = 2. Kuadrat selisih: 9, 0, 9 → S = √(18/3) = √6."
+        }
+      },
+      {
+        id: 4,
+        code: "MISSION 04",
+        title: "Data Berfrekuensi: Mean & Modus",
+        subtitle: "Tabel distribusi nilai x_i dan frekuensi f_i",
+        summary: "Pada data berfrekuensi (tabel nilai tunggal dengan frekuensi), kalikan setiap nilai x_i dengan frekuensinya f_i untuk mencari mean, dan tentukan nilai x_i dengan f_i terbesar sebagai modus.",
+        formulas: [
+          "Mean Data Berfrekuensi: x̄ = (Σ f_i · x_i) / (Σ f_i)",
+          "Modus Data Berfrekuensi: nilai x_i dengan frekuensi f_i paling besar"
+        ],
+        example: "Nilai (x_i) dan frekuensi (f_i): (5, 2), (7, 5), (9, 3), total n = 10. Σ(f_i·x_i) = 10 + 35 + 27 = 72 → Mean = 7,2; Modus = 7 (frekuensi 5).",
+        quiz: {
+          q: "Tabel data berfrekuensi: x = 6 (f = 2), x = 8 (f = 4), x = 10 (f = 4). Berapakah Mean dan Modusnya?",
+          options: [
+            "Mean = 8,4 dan Modus = 8 dan 10 (bimodal)",
+            "Mean = 8,0 dan Modus = 6",
+            "Mean = 7,5 dan Modus = 8",
+            "Mean = 9,0 dan Modus = 10"
+          ],
+          correct: 0,
+          explain: "Σ(f·x) = 6(2) + 8(4) + 10(4) = 12 + 32 + 40 = 84; n = 10 → Mean = 8,4. Frekuensi tertinggi = 4 pada x = 8 dan x = 10."
+        }
+      },
+      {
+        id: 5,
+        code: "MISSION 05",
+        title: "Data Berfrekuensi: Median & Quartil",
+        subtitle: "Menentukan median dan kuartil menggunakan frekuensi kumulatif (fk)",
+        summary: "Untuk menentukan median dan kuartil pada data berfrekuensi, susun frekuensi kumulatif (fk) terlebih dahulu lalu cari posisi data ke-k sesuai rumus letak.",
+        formulas: [
+          "Letak Median (n ganjil): data ke-(n + 1)/2; (n genap): rata-rata data ke-(n/2) dan ke-(n/2 + 1)",
+          "Letak Kuartil Q_i = i · (n + 1) / 4  (untuk i = 1, 2, 3)"
+        ],
+        example: "Data: x = 4 (f = 1), x = 6 (f = 3), x = 8 (f = 4), x = 10 (f = 2) → n = 10, fk: 1, 4, 8, 10. Median berada di antara data ke-5 dan ke-6 (keduanya bernilai 8) → Median = 8.",
+        quiz: {
+          q: "Data berfrekuensi: x = 5 (f = 2), x = 7 (f = 3), x = 9 (f = 2), total n = 7. Berapakah nilai Mediannya?",
+          options: [
+            "7",
+            "5",
+            "9",
+            "8"
+          ],
+          correct: 0,
+          explain: "Frekuensi kumulatif: x=5 (1–2), x=7 (3–5), x=9 (6–7). Letak median = (7+1)/2 = data ke-4 → bernilai 7."
+        }
+      },
+      {
+        id: 6,
+        code: "MISSION 06",
+        title: "Data Berkelompok: Mean, Modus & Median",
+        subtitle: "Ukuran pemusatan data interval kelas — Tb, panjang kelas p & fk",
+        summary: "Pada data berkelompok, setiap kelas memiliki tepi bawah (Tb = batas bawah − 0,5), titik tengah (x_i), dan panjang kelas (p). Gunakan rumus interpolasi untuk modus dan median.",
+        formulas: [
+          "Mean Berkelompok: x̄ = (Σ f_i · x_i) / (Σ f_i)",
+          "Modus Berkelompok: Mo = Tb + [ d₁ / (d₁ + d₂) ] · p  (d₁ = f_Mo − f_sebelum, d₂ = f_Mo − f_sesudah)",
+          "Median Berkelompok: Me = Tb + [ ((½ n) − fk) / f_Me ] · p"
+        ],
+        example: "Jika kelas median memiliki Tb = 60,5, n = 40 (½n = 20), fk = 12, f_Me = 10, dan p = 10 → Me = 60,5 + [(20 − 12)/10] · 10 = 60,5 + 8 = 68,5.",
+        quiz: {
+          q: "Suatu kelas median memiliki Tb = 50,5, panjang kelas p = 10, frekuensi kumulatif sebelum kelas median fk = 14, frekuensi kelas median f_Me = 8, dan ½n = 18. Berapakah Mediannya?",
+          options: [
+            "55,5",
+            "53,0",
+            "58,5",
+            "60,5"
+          ],
+          correct: 0,
+          explain: "Me = 50,5 + [(18 − 14)/8] × 10 = 50,5 + (4/8) × 10 = 50,5 + 5 = 55,5."
+        }
+      },
+      {
+        id: 7,
+        code: "MISSION 07",
+        title: "Data Berkelompok: Quartil & Desil",
+        subtitle: "Ukuran letak kuartil (Q1, Q2, Q3) dan desil (D1–D9) pada data berkelompok",
+        summary: "Kuartil membagi data berkelompok menjadi 4 bagian (i·n/4), sedangkan desil membagi data berkelompok menjadi 10 bagian sama besar (d·n/10).",
+        formulas: [
+          "Kuartil Berkelompok: Q_i = Tb + [ ((i · n / 4) − fk) / f_Q ] · p  (i = 1, 2, 3)",
+          "Desil Berkelompok: D_d = Tb + [ ((d · n / 10) − fk) / f_D ] · p  (d = 1, 2, ..., 9)"
+        ],
+        example: "Untuk n = 50 dan p = 5: letak D_3 = 3(50)/10 = 15. Jika kelas D_3 memiliki Tb = 45,5, fk = 10, dan f_D = 10 → D_3 = 45,5 + [(15 − 10)/10] · 5 = 48,0.",
+        quiz: {
+          q: "Pada data berkelompok dengan n = 60 dan p = 10, berapakah nilai letak (posisi frekuensi kumulatif) untuk menentukan Desil ke-4 (D4)?",
+          options: [
+            "24",
+            "15",
+            "30",
+            "40"
+          ],
+          correct: 0,
+          explain: "Letak D_4 = (4 × n) / 10 = (4 × 60) / 10 = 240 / 10 = 24."
+        }
+      }
+    ];
+
+    const finalChallengeQuestions = [
+      { id: 1, type: 'mc', q: "1. (Data Tunggal) Data: 4, 7, 7, 9, 13. Nilai mean dan modusnya berturut-turut adalah...", options: ["Mean = 8 dan Modus = 7", "Mean = 7 dan Modus = 8", "Mean = 8 dan Modus = 9", "Mean = 9 dan Modus = 7"], answer: "Mean = 8 dan Modus = 7" },
+      { id: 2, type: 'mc', q: "2. (Data Tunggal) Data terurut: 2, 5, 8, 11, 14, 17, 20. Nilai Q3-nya adalah...", options: ["17", "14", "11", "5"], answer: "17" },
+      { id: 3, type: 'mc', q: "3. (Data Tunggal) Diketahui data 4, 6, 8 (Mean = 6). Simpangan rata-rata (SR) data tersebut adalah...", options: ["4/3", "2", "8/3", "1"], answer: "4/3" },
+      { id: 4, type: 'mc', q: "4. (Data Tunggal) Jika ragam (S²) suatu data tunggal adalah 36, maka simpangan bakunya (S) adalah...", options: ["6", "18", "12", "72"], answer: "6" },
+      { id: 5, type: 'mc', q: "5. (Data Berfrekuensi) Nilai x = 6 (f = 3), x = 8 (f = 5), x = 10 (f = 2). Modus data berfrekuensi tersebut adalah...", options: ["8", "6", "10", "5"], answer: "8" },
+      { id: 6, type: 'mc', q: "6. (Data Berkelompok) Rumus letak kelas untuk Desil ke-7 (D7) pada data berkelompok dengan banyak data n adalah...", options: ["7n / 10", "7n / 4", "7n / 100", "n / 7"], answer: "7n / 10" },
+      { id: 7, type: 'text', q: "7. (Isian Angka - Data Tunggal) Hitung median dari data terurut: 3, 6, 8, 11, 12.", answer: "8" },
+      { id: 8, type: 'text', q: "8. (Isian Angka - Data Berkelompok) Jika Tb = 50,5, ½n = 20, fk = 16, f_Me = 8, dan p = 6, berapa nilai Mediannya?", answer: "53.5" }
+    ];
+
+    const badgesCatalog = [
+      { id: 'recruit', name: 'Squad Recruit', desc: 'Mendaftarkan identitas peserta misi.', icon: 'fa-id-badge', check: s => s.student.registered },
+      { id: 'm1', name: 'Data Architect', desc: 'Menyelesaikan Mission 01.', icon: 'fa-table', check: s => s.completedMissions.includes(1) },
+      { id: 'm3', name: 'Center & Position Ace', desc: 'Menyelesaikan Mission 02 & 03.', icon: 'fa-chart-bar', check: s => s.completedMissions.includes(2) && s.completedMissions.includes(3) },
+      { id: 'm5', name: 'Spread & Box Master', desc: 'Menyelesaikan Mission 04 & 05.', icon: 'fa-box-open', check: s => s.completedMissions.includes(4) && s.completedMissions.includes(5) },
+      { id: 'm7', name: 'Bivariate Analyst', desc: 'Menyelesaikan Mission 06 & 07.', icon: 'fa-chart-line', check: s => s.completedMissions.includes(6) && s.completedMissions.includes(7) },
+      { id: 'all7', name: '7-Mission Conqueror', desc: 'Menuntaskan seluruh 7 Mission.', icon: 'fa-shield-halved', check: s => s.completedMissions.length === 7 },
+      { id: 'reflector', name: 'Critical Reflector', desc: 'Menyimpan jurnal refleksi belajar.', icon: 'fa-pen-nib', check: s => s.reflection.saved },
+      { id: 'challenger', name: 'Final Boss Breaker', desc: 'Menyelesaikan Final Challenge.', icon: 'fa-trophy', check: s => s.challengeSubmitted }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw), student: { ...defaultState.student, ...(JSON.parse(raw).student || {}) } } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      syncBadges();
+      updateHUD();
+    }
+
+    function addXP(amount, reason = '') {
+      appState.xp += amount;
+      saveState();
+      if (amount > 0) {
+        showToast(`+${amount} XP ${reason ? '• ' + reason : ''}`, 'lime');
+      }
+    }
+
+    function getLevelInfo(xp) {
+      if (xp >= 1050) return 'Legendary Member';
+      if (xp >= 750) return 'Master Agent';
+      if (xp >= 450) return 'Elite Agent';
+      if (xp >= 200) return 'Junior Agent';
+      return 'Rookie Member';
+    }
+
+    function syncBadges() {
+      badgesCatalog.forEach(b => {
+        if (b.check(appState) && !appState.unlockedBadges.includes(b.id)) {
+          appState.unlockedBadges.push(b.id);
+          showToast(`Badge Terbuka: ${b.name}!`, 'pink');
+        }
+      });
+    }
+
+    function updateHUD() {
+      const level = getLevelInfo(appState.xp);
+      const missionPct = Math.round((appState.completedMissions.length / 7) * 70);
+      const challengePct = appState.challengeSubmitted ? 20 : 0;
+      const reflPct = appState.reflection.saved ? 10 : 0;
+      const totalPct = Math.min(100, missionPct + challengePct + reflPct);
+
+      document.getElementById('hud-xp-value').textContent = appState.xp;
+      document.getElementById('hud-level-pill').textContent = level;
+      document.getElementById('global-level-badge').textContent = `LEVEL: ${level.toUpperCase()}`;
+      document.getElementById('global-progress-pct').textContent = `${totalPct}%`;
+      document.getElementById('global-progress-fill').style.width = `${totalPct}%`;
+
+      const memberPill = document.getElementById('hud-member-pill');
+      if (appState.student.registered) {
+        memberPill.classList.remove('hidden');
+        document.getElementById('hud-member-name').textContent = appState.student.name;
+      } else {
+        memberPill.classList.add('hidden');
+      }
+
+      document.getElementById('sound-icon').className = appState.soundEnabled
+        ? 'fa-solid fa-volume-high text-limeGreen'
+        : 'fa-solid fa-volume-xmark text-crimsonRed';
+    }
+
+    function playTone(freq = 540, duration = 0.09) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.035;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, duration * 1000);
+      } catch {}
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      playTone(appState.soundEnabled ? 660 : 260, 0.08);
+    }
+
+    function showToast(message, accent = 'lime') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bgClass = accent === 'pink' ? 'bg-neonPink text-white' : accent === 'red' ? 'bg-crimsonRed text-white' : 'bg-limeGreen text-deepBlack';
+      el.className = `comic-btn ${bgClass} px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm badge-pop`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function createComicSkullSVG(accentColor = '#FF2E93', secondaryColor = '#B6FF35') {
+      return `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 15L26 7L32 15L38 7L49 15L45 23H19L15 15Z" fill="${secondaryColor}" stroke="#151515" stroke-width="2.5"/>
+          <rect x="16" y="21" width="32" height="25" rx="11" fill="#F5F0E6" stroke="#151515" stroke-width="3"/>
+          <circle cx="25" cy="32" r="4.5" fill="#151515"/>
+          <circle cx="39" cy="32" r="4.5" fill="#151515"/>
+          <path d="M29.5 39L32 35.5L34.5 39H29.5Z" fill="${accentColor}"/>
+          <rect x="23" y="44" width="18" height="10" rx="3" fill="#F5F0E6" stroke="#151515" stroke-width="3"/>
+          <line x1="28" y1="44" x2="28" y2="54" stroke="#151515" stroke-width="2.5"/>
+          <line x1="32" y1="44" x2="32" y2="54" stroke="#151515" stroke-width="2.5"/>
+          <line x1="36" y1="44" x2="36" y2="54" stroke="#151515" stroke-width="2.5"/>
+        </svg>
+      `;
+    }
+
+    function renderSkullDecorations() {
+      document.getElementById('header-skull-icon').innerHTML = createComicSkullSVG('#FF2E93', '#B6FF35');
+      document.getElementById('reg-success-skull').innerHTML = createComicSkullSVG('#B6FF35', '#FF2E93');
+      document.getElementById('active-mission-skull').innerHTML = createComicSkullSVG('#FF2E93', '#B6FF35');
+
+      const squadConfigs = [
+        { label: 'MEAN', c1: '#FF2E93', c2: '#B6FF35', anim: 'skull-float-a' },
+        { label: 'MEDIAN', c1: '#283EFF', c2: '#FFD100', anim: 'skull-float-b' },
+        { label: 'MODUS', c1: '#7C3AED', c2: '#FF2E93', anim: 'skull-float-a' },
+        { label: 'KUARTIL', c1: '#EF4444', c2: '#B6FF35', anim: 'skull-float-b' },
+        { label: 'BOXPLOT', c1: '#FF2E93', c2: '#283EFF', anim: 'skull-float-a' },
+        { label: 'REGRESI', c1: '#7C3AED', c2: '#FFD100', anim: 'skull-float-b' }
+      ];
+
+      document.getElementById('poster-skull-squad').innerHTML = squadConfigs.map(item => `
+        <div class="${item.anim} bg-deepBlack rounded-2xl border-2 border-offWhite/25 p-2.5 flex flex-col items-center gap-1.5 hover:border-limeGreen transition-colors">
+          <div class="w-12 h-12 sm:w-14 sm:h-14">${createComicSkullSVG(item.c1, item.c2)}</div>
+          <span class="font-mono text-[10px] font-extrabold text-offWhite tracking-wider">${item.label}</span>
+        </div>
+      `).join('');
+    }
+
+    function navigateTo(viewName) {
+      playTone(500, 0.07);
+      appState.currentView = viewName;
+      saveState();
+
+      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('page-enter');
+        void target.offsetWidth;
+        target.classList.add('page-enter');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active-nav', btn.dataset.nav === viewName);
+      });
+
+      if (viewName === 'map') renderMissionMap();
+      if (viewName === 'training') renderMissionView(appState.activeMissionId);
+      if (viewName === 'challenge') renderChallengeView();
+      if (viewName === 'reflection') renderReflectionAndLeaderboard();
+      if (viewName === 'achievement') renderAchievementsAndCertificate();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav-drawer').classList.toggle('hidden');
+    }
+
+    function scrollToRegistration() {
+      navigateTo('home');
+      setTimeout(() => {
+        document.getElementById('registration-section').scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+
+    function handleStudentRegistration(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-nama').value.trim();
+      const kelas = document.getElementById('input-kelas').value.trim();
+      const absen = document.getElementById('input-absen').value.trim();
+      if (!name || !kelas) return;
+
+      const firstTime = !appState.student.registered;
+      appState.student = { name, kelas, absen, registered: true };
+      if (firstTime) {
+        addXP(50, 'Registrasi Skuad');
+      } else {
+        saveState();
+        showToast('Identitas peserta diperbarui!', 'lime');
+      }
+      renderRegistrationUI();
+      playTone(760, 0.12);
+    }
+
+    function renderRegistrationUI() {
+      const s = appState.student;
+      if (s.name) document.getElementById('input-nama').value = s.name;
+      if (s.kelas) document.getElementById('input-kelas').value = s.kelas;
+      if (s.absen) document.getElementById('input-absen').value = s.absen;
+
+      const statusLbl = document.getElementById('reg-status-label');
+      const banner = document.getElementById('reg-success-banner');
+      if (s.registered) {
+        statusLbl.textContent = 'TERDAFTAR AKTIF';
+        statusLbl.className = 'font-mono text-xs font-extrabold text-limeGreen bg-deepBlack px-2.5 py-0.5 rounded-lg';
+        banner.classList.remove('hidden');
+        document.getElementById('reg-success-detail').textContent =
+          `Anggota: ${s.name} • Kelas: ${s.kelas}${s.absen ? ` • No. Absen: ${s.absen}` : ''}`;
+      } else {
+        statusLbl.textContent = 'BELUM TERDAFTAR';
+        statusLbl.className = 'font-mono text-xs font-extrabold text-crimsonRed';
+        banner.classList.add('hidden');
+      }
+    }
+
+    function resetAllProgress() {
+      if (!confirm('Yakin ingin mereset seluruh XP, misi, kuis, dan data peserta?')) return;
+      appState = structuredClone(defaultState);
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('student-reg-form').reset();
+      renderRegistrationUI();
+      updateHUD();
+      navigateTo('home');
+      showToast('Seluruh progres berhasil direset.', 'red');
+    }
+
+    function renderBriefingObjectives() {
+      const container = document.getElementById('learning-objectives-list');
+      container.innerHTML = learningObjectives.map((obj, idx) => `
+        <div class="bg-white rounded-2xl border-2 border-deepBlack p-4 flex items-start gap-3 shadow-[3px_3px_0px_#7C3AED]">
+          <span class="w-7 h-7 rounded-lg bg-neonPink text-white font-mono text-xs font-extrabold flex items-center justify-center shrink-0 border border-deepBlack">
+            ${idx + 1}
+          </span>
+          <p class="text-xs sm:text-sm font-semibold text-deepBlack leading-snug">${obj}</p>
+        </div>
+      `).join('');
+    }
+
+    function launchMission(missionId) {
+      appState.activeMissionId = missionId;
+      saveState();
+      navigateTo('training');
+    }
+
+    function stepMission(delta) {
+      const next = Math.min(7, Math.max(1, appState.activeMissionId + delta));
+      launchMission(next);
+    }
+
+    function renderMissionMap() {
+      document.getElementById('map-completed-count').textContent = appState.completedMissions.length;
+      const grid = document.getElementById('mission-map-grid');
+      grid.innerHTML = missionsData.map(m => {
+        const done = appState.completedMissions.includes(m.id);
+        return `
+          <div class="bg-panelDark text-offWhite rounded-2xl border-3 ${done ? 'border-limeGreen' : 'border-neonPurple'} p-5 shadow-[5px_5px_0px_${done ? '#B6FF35' : '#FF2E93'}] flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="bg-neonPink text-white font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">${m.code}</span>
+                <span class="font-mono text-[11px] font-extrabold ${done ? 'text-limeGreen' : 'text-amberGold'}">
+                  ${done ? '✓ SELESAI' : 'AKTIF'}
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-2xl uppercase text-offWhite">${m.title}</h3>
+              <p class="text-xs text-offWhite/75 leading-relaxed">${m.subtitle}</p>
+            </div>
+            <button onclick="launchMission(${m.id})" class="comic-btn ${done ? 'bg-limeGreen text-deepBlack' : 'bg-neonPink text-white'} font-display font-bold text-base py-2.5 px-4 rounded-xl w-full">
+              ${done ? 'ULANGI MISI' : 'MASUK MISI'} <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMissionView(missionId) {
+      const m = missionsData.find(x => x.id === missionId) || missionsData[0];
+      appState.activeMissionId = m.id;
+      const done = appState.completedMissions.includes(m.id);
+
+      document.getElementById('mission-selector-pills').innerHTML = missionsData.map(item => {
+        const isCurrent = item.id === m.id;
+        const isDone = appState.completedMissions.includes(item.id);
+        return `
+          <button onclick="launchMission(${item.id})" class="comic-btn px-3.5 py-2 rounded-xl font-mono text-xs font-extrabold whitespace-nowrap ${
+            isCurrent ? 'bg-limeGreen text-deepBlack' : isDone ? 'bg-neonPurple text-white' : 'bg-panelDark text-offWhite'
+          }">
+            ${isDone ? '✓ ' : ''}M0${item.id}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('active-mission-badge').textContent = m.code;
+      document.getElementById('active-mission-status-pill').textContent = done ? 'MISI SELESAI (+100 XP)' : 'BELUM SELESAI';
+      document.getElementById('active-mission-title').textContent = m.title;
+      document.getElementById('active-mission-subtitle').textContent = m.subtitle;
+
+      document.getElementById('active-mission-content').innerHTML = `
+        <div class="bg-white rounded-2xl border-2 border-deepBlack p-5 space-y-2">
+          <h3 class="font-display font-bold text-xl uppercase text-neonPurple">RINGKASAN KONSEP</h3>
+          <p class="text-sm text-deepBlack leading-relaxed">${m.summary}</p>
+        </div>
+
+        <div class="formula-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-extrabold text-neonPink uppercase tracking-wider">RUMUS & ATURAN UTAMA</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            ${m.formulas.map(f => `<li>• ${f}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="bg-amberGold/25 rounded-2xl border-2 border-deepBlack p-4">
+          <span class="font-mono text-xs font-extrabold uppercase bg-amberGold px-2 py-0.5 rounded border border-deepBlack">CONTOH TERAPAN</span>
+          <p class="text-sm font-semibold text-deepBlack mt-2">${m.example}</p>
+        </div>
+      `;
+
+      document.getElementById('mission-quiz-question').textContent = m.quiz.q;
+      const savedPick = appState.quizAnswered[m.id];
+
+      document.getElementById('mission-quiz-options').innerHTML = m.quiz.options.map((opt, idx) => {
+        let styleClass = 'bg-deepBlack text-offWhite border-offWhite/30 hover:border-limeGreen';
+        if (savedPick !== undefined) {
+          if (idx === m.quiz.correct) styleClass = 'bg-emerald-900 text-limeGreen border-limeGreen';
+          else if (idx === savedPick) styleClass = 'bg-red-950 text-red-200 border-crimsonRed';
+        }
+        return `
+          <button onclick="answerMissionQuiz(${m.id}, ${idx})" class="comic-btn ${styleClass} p-3.5 rounded-xl text-left text-xs sm:text-sm font-bold">
+            <span class="font-mono mr-2">${String.fromCharCode(65 + idx)}.</span>${opt}
+          </button>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('mission-quiz-feedback');
+      if (savedPick !== undefined) {
+        fb.classList.remove('hidden');
+        const isRight = savedPick === m.quiz.correct;
+        fb.className = `p-4 rounded-xl text-xs sm:text-sm font-bold border-2 ${isRight ? 'bg-emerald-950/90 text-limeGreen border-limeGreen' : 'bg-red-950/90 text-red-200 border-crimsonRed'}`;
+        fb.textContent = (isRight ? 'Tepat! ' : 'Belum tepat. ') + m.quiz.explain;
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev-mission').disabled = m.id === 1;
+      document.getElementById('btn-next-mission').disabled = m.id === 7;
+    }
+
+    function answerMissionQuiz(missionId, optionIdx) {
+      const m = missionsData.find(x => x.id === missionId);
+      if (!m) return;
+
+      const wasCorrect = appState.quizAnswered[missionId] === m.quiz.correct;
+      appState.quizAnswered[missionId] = optionIdx;
+
+      if (optionIdx === m.quiz.correct) {
+        if (!appState.completedMissions.includes(missionId)) {
+          appState.completedMissions.push(missionId);
+        }
+        if (!wasCorrect) {
+          addXP(100, `Mini Quiz ${m.code}`);
+        } else {
+          saveState();
+        }
+        playTone(820, 0.12);
+      } else {
+        saveState();
+        playTone(240, 0.14);
+      }
+      renderMissionView(missionId);
+    }
+
+    function renderChallengeView() {
+      document.getElementById('challenge-score-val').textContent = appState.challengeScore;
+      const container = document.getElementById('challenge-questions-container');
+      container.innerHTML = finalChallengeQuestions.map(item => {
+        const val = appState.challengeAnswers[item.id] || '';
+        const isCorrect = appState.challengeSubmitted && val.trim().toLowerCase() === item.answer.toLowerCase();
+        const isWrong = appState.challengeSubmitted && !isCorrect;
+
+        let inputHtml = '';
+        if (item.type === 'mc') {
+          inputHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+              ${item.options.map(opt => {
+                const active = val === opt;
+                return `
+                  <button type="button" onclick="setChallengeAnswer(${item.id}, '${opt.replace(/'/g, "\'")}')"
+                    class="comic-btn p-3 rounded-xl text-left text-xs sm:text-sm font-bold ${
+                      active ? 'bg-electricBlue text-white' : 'bg-white text-deepBlack'
+                    }">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          inputHtml = `
+            <input type="text" value="${val}" oninput="setChallengeAnswer(${item.id}, this.value)"
+              placeholder="Ketik jawaban angka..."
+              class="mt-3 w-full sm:w-64 px-4 py-2.5 rounded-xl bg-white border-3 border-deepBlack font-mono font-bold text-sm text-deepBlack" />
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl border-3 ${
+            isCorrect ? 'border-emerald-600' : isWrong ? 'border-crimsonRed' : 'border-deepBlack'
+          } p-4 sm:p-5">
+            <p class="font-extrabold text-sm sm:text-base text-deepBlack">${item.q}</p>
+            ${inputHtml}
+            ${appState.challengeSubmitted ? `
+              <p class="mt-2 font-mono text-xs font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-crimsonRed'}">
+                ${isCorrect ? '✓ BENAR' : `✕ KURANG TEPAT • Kunci: ${item.answer}`}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setChallengeAnswer(qid, value) {
+      appState.challengeAnswers[qid] = value;
+      saveState();
+      if (finalChallengeQuestions.find(q => q.id === qid)?.type === 'mc') {
+        renderChallengeView();
+      }
+    }
+
+    function submitFinalChallenge() {
+      let score = 0;
+      finalChallengeQuestions.forEach(item => {
+        const ans = (appState.challengeAnswers[item.id] || '').trim().toLowerCase();
+        if (ans === item.answer.toLowerCase()) score++;
+      });
+
+      const firstSubmit = !appState.challengeSubmitted;
+      appState.challengeScore = score;
+      appState.challengeSubmitted = true;
+
+      if (firstSubmit) {
+        addXP(score * 30 + 70, 'Final Challenge');
+      } else {
+        saveState();
+        showToast(`Skor Final Challenge diperbarui: ${score}/8`, 'lime');
+      }
+      playTone(880, 0.14);
+      renderChallengeView();
+    }
+
+    function resetChallenge() {
+      appState.challengeAnswers = {};
+      appState.challengeSubmitted = false;
+      appState.challengeScore = 0;
+      saveState();
+      renderChallengeView();
+      showToast('Jawaban Final Challenge direset.', 'lime');
+    }
+
+    function saveReflection(e) {
+      e.preventDefault();
+      const topic = document.getElementById('refl-topic').value.trim();
+      const notes = document.getElementById('refl-notes').value.trim();
+      if (!topic || !notes) return;
+
+      const firstTime = !appState.reflection.saved;
+      appState.reflection = { topic, notes, saved: true };
+      if (firstTime) {
+        addXP(75, 'Jurnal Refleksi');
+      } else {
+        saveState();
+        showToast('Refleksi diperbarui!', 'lime');
+      }
+      renderReflectionAndLeaderboard();
+    }
+
+    function renderReflectionAndLeaderboard() {
+      if (appState.reflection.topic) document.getElementById('refl-topic').value = appState.reflection.topic;
+      if (appState.reflection.notes) document.getElementById('refl-notes').value = appState.reflection.notes;
+
+      const savedBox = document.getElementById('reflection-saved-box');
+      if (appState.reflection.saved) {
+        savedBox.classList.remove('hidden');
+        savedBox.innerHTML = `
+          <div class="font-mono font-extrabold text-limeGreen">REFLEKSI TERSIMPAN:</div>
+          <div><strong>Topik:</strong> ${appState.reflection.topic}</div>
+          <div><strong>Catatan:</strong> ${appState.reflection.notes}</div>
+        `;
+      }
+
+      const currentUserName = appState.student.registered ? appState.student.name : 'Kamu (Belum Daftar)';
+      const board = [
+        { name: currentUserName, xp: appState.xp, isMe: true },
+        { name: 'Nadia Putri', xp: 650, isMe: false },
+        { name: 'Bima Sakti', xp: 450, isMe: false },
+        { name: 'Citra Ayu', xp: 250, isMe: false }
+      ].sort((a, b) => b.xp - a.xp);
+
+      document.getElementById('hall-of-fame-list').innerHTML = board.map((row, idx) => `
+        <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 ${
+          row.isMe ? 'bg-neonPurple/35 border-limeGreen' : 'bg-deepBlack border-offWhite/15'
+        }">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amberGold text-deepBlack font-mono font-extrabold text-xs flex items-center justify-center">
+              #${idx + 1}
+            </span>
+            <div>
+              <div class="font-bold text-sm">${row.name}</div>
+              <div class="font-mono text-[11px] text-offWhite/65">${getLevelInfo(row.xp)}</div>
+            </div>
+          </div>
+          <span class="font-mono font-extrabold text-sm text-limeGreen">${row.xp} XP</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAchievementsAndCertificate() {
+      document.getElementById('badges-unlocked-count').textContent = appState.unlockedBadges.length;
+      document.getElementById('badges-grid').innerHTML = badgesCatalog.map(b => {
+        const unlocked = appState.unlockedBadges.includes(b.id);
+        return `
+          <div class="rounded-2xl border-3 p-4 space-y-2 ${
+            unlocked ? 'bg-panelDark text-offWhite border-limeGreen shadow-[4px_4px_0px_#FF2E93]' : 'bg-white/65 text-deepBlack/55 border-deepBlack/25'
+          }">
+            <div class="flex items-center justify-between">
+              <i class="fa-solid ${b.icon} text-xl ${unlocked ? 'text-amberGold' : 'text-deepBlack/40'}"></i>
+              <span class="font-mono text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${
+                unlocked ? 'bg-limeGreen text-deepBlack' : 'bg-deepBlack/15 text-deepBlack/60'
+              }">${unlocked ? 'TERBUKA' : 'TERKUNCI'}</span>
+            </div>
+            <h4 class="font-display font-bold text-lg uppercase">${b.name}</h4>
+            <p class="text-xs leading-snug">${b.desc}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cert-student-name').textContent = appState.student.name || 'NAMA PESERTA MISI';
+      document.getElementById('cert-student-class').textContent =
+        `KELAS: ${appState.student.kelas || '-'} • ABSEN: ${appState.student.absen || '-'}`;
+      document.getElementById('cert-xp-val').textContent = `${appState.xp} XP`;
+      document.getElementById('cert-level-val').textContent = getLevelInfo(appState.xp);
+      document.getElementById('cert-missions-val').textContent = `${appState.completedMissions.length}/7 Mission`;
+      document.getElementById('cert-date-val').textContent = new Date().toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'long', year: 'numeric'
+      });
+    }
+
+    function downloadCertificatePDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        window.print();
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const name = appState.student.name || 'Peserta Misi Statistika';
+      const kelas = appState.student.kelas || 'SMA Kelas XII';
+      const level = getLevelInfo(appState.xp);
+
+      doc.setFillColor(21, 21, 21);
+      doc.rect(0, 0, 297, 210, 'F');
+      doc.setDrawColor(255, 46, 147);
+      doc.setLineWidth(3);
+      doc.rect(12, 12, 273, 186);
+
+      doc.setTextColor(182, 255, 53);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.text('MEDIA PEMBELAJARAN INTERAKTIF • MATEMATIKA WAJIB SMA', 148.5, 38, { align: 'center' });
+
+      doc.setTextColor(255, 209, 0);
+      doc.setFontSize(30);
+      doc.text('SERTIFIKAT MISI STATISTIKA', 148.5, 62, { align: 'center' });
+
+      doc.setTextColor(245, 240, 230);
+      doc.setFontSize(14);
+      doc.text('Diberikan kepada:', 148.5, 84, { align: 'center' });
+
+      doc.setTextColor(182, 255, 53);
+      doc.setFontSize(26);
+      doc.text(name.toUpperCase(), 148.5, 104, { align: 'center' });
+
+      doc.setTextColor(245, 240, 230);
+      doc.setFontSize(13);
+      doc.text(`Kelas: ${kelas}   |   Skor: ${appState.xp} XP   |   Level: ${level}`, 148.5, 124, { align: 'center' });
+      doc.text(`Misi Terselesaikan: ${appState.completedMissions.length} / 7 Mission`, 148.5, 138, { align: 'center' });
+
+      doc.save(`Sertifikat-Statistika-${name.replace(/\s+/g, '-')}.pdf`);
+      showToast('Sertifikat PDF berhasil diunduh!', 'lime');
+    }
+
+    function toggleCalculatorModal(show) {
+      const modal = document.getElementById('calculator-modal');
+      modal.classList.toggle('hidden', !show);
+      if (show) computeQuickStats();
+    }
+
+    function computeQuickStats() {
+      const raw = document.getElementById('calc-data-input').value;
+      const nums = raw.split(/[\s,;]+/).map(Number).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
+      const grid = document.getElementById('calc-result-grid');
+
+      if (!nums.length) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-crimsonRed font-mono">Masukkan minimal satu angka valid.</div>`;
+        return;
+      }
+
+      const n = nums.length;
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const mid = Math.floor(n / 2);
+      const median = n % 2 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+
+      const freq = {};
+      let maxF = 0;
+      nums.forEach(x => { freq[x] = (freq[x] || 0) + 1; if (freq[x] > maxF) maxF = freq[x]; });
+      const modes = maxF > 1 ? Object.keys(freq).filter(k => freq[k] === maxF).join(', ') : '-';
+
+      const lower = nums.slice(0, mid);
+      const upper = nums.slice(n % 2 ? mid + 1 : mid);
+      const medArr = arr => arr.length ? (arr.length % 2 ? arr[Math.floor(arr.length / 2)] : (arr[arr.length / 2 - 1] + arr[arr.length / 2]) / 2) : median;
+      const q1 = medArr(lower);
+      const q3 = medArr(upper);
+      const iqr = q3 - q1;
+      const variance = nums.reduce((acc, x) => acc + Math.pow(x - mean, 2), 0) / n;
+      const stdDev = Math.sqrt(variance);
+
+      const items = [
+        ['n Data', n],
+        ['Mean', mean.toFixed(2)],
+        ['Median', median.toFixed(2)],
+        ['Modus', modes],
+        ['Q1', q1.toFixed(2)],
+        ['Q3', q3.toFixed(2)],
+        ['IQR', iqr.toFixed(2)],
+        ['Simp. Baku', stdDev.toFixed(2)]
+      ];
+
+      grid.innerHTML = items.map(([label, val]) => `
+        <div class="bg-deepBlack border border-neonPurple rounded-xl p-3">
+          <div class="text-[11px] font-mono text-offWhite/65">${label}</div>
+          <div class="font-mono font-extrabold text-base text-limeGreen mt-0.5">${val}</div>
+        </div>
+      `).join('');
+    }
+
+    // Initialization
+    renderSkullDecorations();
+    renderBriefingObjectives();
+    renderRegistrationUI();
+    syncBadges();
+    updateHUD();
+    navigateTo(appState.currentView || 'home');
+  </script>
+</body>
+</html>
